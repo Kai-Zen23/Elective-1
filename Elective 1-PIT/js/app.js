@@ -2,31 +2,60 @@
  * Application entry point wiring storage, user profiles, task logic, and UI rendering.
  */
 
-import { loadState, saveState } from "./storage.js";
+import { loadState, resetState, saveState } from "./storage.js";
 import {
   addTask,
   deleteTask,
   restoreTask,
+  toLocalDateKey,
   toggleTaskStatus,
   updateTask,
 } from "./tasks.js";
 import {
+  closeAllTasksModal,
   closeEditModal,
+  closeModifyRecModal,
   closeSettingsModal,
+  closeTestingModal,
   getElements,
+  openAllTasksModal,
   openEditModal,
+  openModifyRecModal,
   openSettingsModal,
+  openTestingModal,
+  readModifyRecForm,
   readSettingsForm,
   readTaskForm,
+  renderAllTasksModal,
   renderApp,
   setFormError,
   showToast,
+  syncCustomCategoryInput,
   toggleAddDetails,
 } from "./ui.js";
+import { createDecisionLogEntry } from "./recommendations.js";
+import {
+  buildDailySummary,
+  buildWeeklySummary,
+  formatSummaryText,
+} from "./reports.js";
+import { createSampleTasks } from "./testingSupport.js";
 import { getRequiredTaskFields, getUserModel } from "./userModels.js";
 
+const SEED_FLAG_KEY = "smartTodoApp_seeded_20_v1";
+
 let state = loadState();
+let pendingModifyRec = null;
 const els = getElements();
+
+if (state.tasks.length === 0 && !window.localStorage.getItem(SEED_FLAG_KEY)) {
+  state = {
+    ...state,
+    tasks: createSampleTasks(),
+  };
+  saveState(state);
+  window.localStorage.setItem(SEED_FLAG_KEY, "1");
+}
 
 function commitAndRender(renderOptions = {}) {
   const saved = saveState(state);
@@ -98,6 +127,87 @@ const appHandlers = {
       },
     });
   },
+
+  onAcceptRecommendation(rec) {
+    let nextTasks = state.tasks;
+    if (rec.taskId && rec.proposedPatch && Object.keys(rec.proposedPatch).length > 0) {
+      const updated = updateTask(state.tasks, rec.taskId, rec.proposedPatch, {
+        requiredFields: ["title"],
+      });
+      if (!updated.ok) {
+        showToast(els, updated.error);
+        return;
+      }
+      nextTasks = updated.tasks;
+    }
+
+    const nextPrefs = rec.preferencePatch
+      ? { ...state.userProfile.preferences, ...rec.preferencePatch }
+      : state.userProfile.preferences;
+
+    const logEntry = createDecisionLogEntry({
+      recommendation: rec,
+      action: "accepted",
+      profileType: state.userProfile.type,
+      summary: `Accepted: ${rec.title}`,
+    });
+
+    state = {
+      ...state,
+      tasks: nextTasks,
+      userProfile: {
+        ...state.userProfile,
+        preferences: nextPrefs,
+      },
+      recommendationStates: {
+        ...state.recommendationStates,
+        [rec.id]: { status: "resolved", until: null },
+      },
+      decisionLog: [logEntry, ...state.decisionLog],
+    };
+
+    commitAndRender();
+    showToast(els, `Accepted suggestion: ${rec.badge}`);
+  },
+
+  onModifyRecommendation(rec) {
+    const target = state.tasks.find((item) => item.id === rec.taskId);
+    if (!target) {
+      showToast(els, "Associated task could not be found.");
+      return;
+    }
+    pendingModifyRec = rec;
+    openModifyRecModal(els, rec, target);
+  },
+
+  onRejectRecommendation(rec) {
+    const nextPrefs = rec.preferencePatch
+      ? { ...state.userProfile.preferences, ...rec.preferencePatch }
+      : state.userProfile.preferences;
+
+    const logEntry = createDecisionLogEntry({
+      recommendation: rec,
+      action: "rejected",
+      profileType: state.userProfile.type,
+      summary: `Rejected: ${rec.title}`,
+    });
+
+    state = {
+      ...state,
+      userProfile: {
+        ...state.userProfile,
+        preferences: nextPrefs,
+      },
+      recommendationStates: {
+        ...state.recommendationStates,
+        [rec.id]: { status: "dismissed", until: null },
+      },
+      decisionLog: [logEntry, ...state.decisionLog],
+    };
+
+    commitAndRender();
+    showToast(els, "Suggestion dismissed.");
+  },
 };
 
 function handleAddSubmit(event) {
@@ -142,6 +252,52 @@ function handleEditSubmit(event) {
   closeEditModal(els);
   commitAndRender();
   showToast(els, "Task updated.");
+}
+
+function handleModifyRecSubmit(event) {
+  event.preventDefault();
+  setFormError(els.modifyRecError, "");
+
+  const { recId, taskId, patch } = readModifyRecForm(els);
+  const result = updateTask(state.tasks, taskId, patch, {
+    requiredFields: ["title"],
+  });
+
+  if (!result.ok) {
+    setFormError(els.modifyRecError, result.error);
+    els.modifyRecTitle.focus();
+    return;
+  }
+
+  const rec = pendingModifyRec || {
+    id: recId,
+    engine: "manual_modify",
+    taskId,
+    taskTitle: result.task.title,
+    title: result.task.title,
+  };
+
+  const logEntry = createDecisionLogEntry({
+    recommendation: rec,
+    action: "modified",
+    profileType: state.userProfile.type,
+    summary: `Modified "${result.task.title}" instead of accepting default suggestion`,
+  });
+
+  state = {
+    ...state,
+    tasks: result.tasks,
+    recommendationStates: {
+      ...state.recommendationStates,
+      [recId]: { status: "resolved", until: null },
+    },
+    decisionLog: [logEntry, ...state.decisionLog],
+  };
+
+  pendingModifyRec = null;
+  closeModifyRecModal(els);
+  commitAndRender();
+  showToast(els, "Applied your modified changes.");
 }
 
 function handleSettingsSubmit(event) {
@@ -206,6 +362,42 @@ function wireEvents() {
   els.addForm.addEventListener("submit", handleAddSubmit);
   els.addForm.addEventListener("reset", () => {
     setFormError(els.addFormError, "");
+    window.setTimeout(() => syncCustomCategoryInput(els.addCategory, els.addCategoryCustom), 0);
+  });
+
+  els.addCategory.addEventListener("change", () => {
+    syncCustomCategoryInput(els.addCategory, els.addCategoryCustom);
+    if (els.addCategory.value === "__custom__") {
+      els.addCategoryCustom.focus();
+    }
+  });
+
+  for (const btn of document.querySelectorAll("[data-minutes-preset]")) {
+    btn.addEventListener("click", () => {
+      els.addEstimatedMinutes.value = btn.dataset.minutesPreset || "30";
+      for (const b of document.querySelectorAll("[data-minutes-preset]")) {
+        b.classList.toggle("is-active", b === btn);
+      }
+    });
+  }
+
+  for (const btn of document.querySelectorAll("[data-date-preset]")) {
+    btn.addEventListener("click", () => {
+      const offsetDays = Number(btn.dataset.datePreset || 0);
+      const target = new Date();
+      target.setDate(target.getDate() + offsetDays);
+      els.addDueDate.value = toLocalDateKey(target);
+      for (const b of document.querySelectorAll("[data-date-preset]")) {
+        b.classList.toggle("is-active", b === btn);
+      }
+    });
+  }
+
+  els.editCategory.addEventListener("change", () => {
+    syncCustomCategoryInput(els.editCategory, els.editCategoryCustom);
+    if (els.editCategory.value === "__custom__") {
+      els.editCategoryCustom.focus();
+    }
   });
 
   els.toggleAddDetailsBtn.addEventListener("click", () => {
@@ -220,6 +412,11 @@ function wireEvents() {
   els.editCancelBtn.addEventListener("click", () => closeEditModal(els));
   wireDialogBackdropClose(els.editModal, closeEditModal);
 
+  els.modifyRecForm.addEventListener("submit", handleModifyRecSubmit);
+  els.modifyRecClose.addEventListener("click", () => closeModifyRecModal(els));
+  els.modifyRecCancel.addEventListener("click", () => closeModifyRecModal(els));
+  wireDialogBackdropClose(els.modifyRecModal, closeModifyRecModal);
+
   els.openSettingsBtn.addEventListener("click", () =>
     openSettingsModal(els, state.userProfile)
   );
@@ -231,6 +428,74 @@ function wireEvents() {
   els.settingsCancelBtn.addEventListener("click", () => closeSettingsModal(els));
   els.reopenOnboardingBtn.addEventListener("click", handleReopenOnboarding);
   wireDialogBackdropClose(els.settingsModal, closeSettingsModal);
+
+  els.copyReportBtn.addEventListener("click", async () => {
+    const model = getUserModel(state.userProfile.type);
+    const daily = buildDailySummary(state.tasks, state.decisionLog);
+    const weekly = buildWeeklySummary(state.tasks);
+    const text = formatSummaryText(daily, weekly, model ? model.name : "User");
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(els, "Summary report copied to clipboard.");
+    } catch {
+      showToast(els, "Clipboard unavailable — use Print Report instead.");
+    }
+  });
+
+  els.printReportBtn.addEventListener("click", () => {
+    window.print();
+  });
+
+  els.openTestingBtn.addEventListener("click", () =>
+    openTestingModal(els, state.decisionLog)
+  );
+  els.testingModalClose.addEventListener("click", () => closeTestingModal(els));
+  wireDialogBackdropClose(els.testingModal, closeTestingModal);
+
+  els.seedSampleTasksBtn.addEventListener("click", () => {
+    state = {
+      ...state,
+      tasks: createSampleTasks(),
+      recommendationStates: {},
+    };
+    window.localStorage.setItem(SEED_FLAG_KEY, "1");
+    closeTestingModal(els);
+    commitAndRender();
+    showToast(els, "Loaded 20 sample tasks.");
+  });
+
+  els.resetAllDataBtn.addEventListener("click", () => {
+    state = resetState();
+    window.localStorage.setItem(SEED_FLAG_KEY, "1");
+    closeTestingModal(els);
+    commitAndRender({ resetAddDetails: true });
+    showToast(els, "All tasks and settings reset.");
+  });
+
+  els.pendingSort.addEventListener("change", () => {
+    renderApp(els, state, appHandlers);
+  });
+
+  els.completedSort.addEventListener("change", () => {
+    renderApp(els, state, appHandlers);
+  });
+
+  els.pendingShowAllBtn.addEventListener("click", () => {
+    openAllTasksModal(els, state, appHandlers, "pending");
+  });
+
+  els.completedShowAllBtn.addEventListener("click", () => {
+    openAllTasksModal(els, state, appHandlers, "completed");
+  });
+
+  els.allTasksModalClose.addEventListener("click", () => closeAllTasksModal(els));
+  wireDialogBackdropClose(els.allTasksModal, closeAllTasksModal);
+  els.allTasksStatusFilter.addEventListener("change", () => {
+    renderAllTasksModal(els, state, appHandlers);
+  });
+  els.allTasksSort.addEventListener("change", () => {
+    renderAllTasksModal(els, state, appHandlers);
+  });
 }
 
 wireEvents();

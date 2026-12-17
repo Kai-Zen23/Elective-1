@@ -1,0 +1,182 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R] /Count 3 >>
+endobj
+5 0 obj
+<< /Length 4596 >>
+stream
+BT /F2 16 Tf 0 0 0 rg 1 0 0 1 64.00 774.00 Tm (User Modeling Documentation - Smart To-Do List & User) Tj ET
+BT /F2 16 Tf 0 0 0 rg 1 0 0 1 64.00 753.00 Tm (Autonomy) Tj ET
+BT /F2 13 Tf 0 0 0 rg 1 0 0 1 64.00 713.00 Tm (I. Overview) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 64.00 694.00 Tm (This document defines the two distinct user types supported by the Smart To-Do List prototype,) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 64.00 679.00 Tm (explains how their user models meaningfully change application behavior \(beyond surface-level) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 64.00 664.00 Tm (themes or labels\), and justifies the optional smart features selected for each profile.) Tj ET
+BT /F2 13 Tf 0 0 0 rg 1 0 0 1 64.00 627.00 Tm (II. Identified User Types) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 1 0 0 1 64.00 598.00 Tm (1. User Type A: The Structured Planner \(structured_planner\)) Tj ET
+BT /F3 11 Tf 0 0 0 rg 1 0 0 1 64.00 582.50 Tm (Example persona: A college student or project lead managing fixed academic/work deadlines.) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 78.00 562.50 Tm (\225 Goals and Motivations:) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 547.50 Tm (\225 Finish all deliverables on time with zero last-minute surprises.) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 532.50 Tm (\225 Maintain a predictable, structured schedule and clear visibility over upcoming deadlines and) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 517.50 Tm (  remaining backlog.) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 78.00 502.50 Tm (\225 Task Management Habits:) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 487.50 Tm (\225 Plans ahead by assigning firm due dates and realistic time estimates \(estimatedMinutes\) to every) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 472.50 Tm (  task.) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 457.50 Tm (\225 Checks the task list at predictable daily intervals and sorts work by deadline proximity.) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 442.50 Tm (\225 Evaluates weekly completion trends and deadline adherence to rebalance upcoming work) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 427.50 Tm (  proactively.) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 78.00 412.50 Tm (\225 Preference and Interaction Patterns:) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 397.50 Tm (\225 Prefers structured forms that prompt for due dates and estimated durations upfront.) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 382.50 Tm (\225 Prefers scheduled, predictable reminders at user-chosen times \(e.g., 09:00, 18:00\) rather than) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 367.50 Tm (  ad hoc interruptions.) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 352.50 Tm (\225 Uses priority levels \(High, Medium, Low\) and deadline sorting to sequence work.) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 78.00 337.50 Tm (\225 Needs and Potential Difficulties:) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 322.50 Tm (\225 Deadline clustering & workload overload: Easily overcommits multiple heavy tasks into the same) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 307.50 Tm (  48-hour window.) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 292.50 Tm (\225 Underestimating effort: Needs visibility into total hours due soon \(overloadThresholdHours\)) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 277.50 Tm (  before a crunch occurs.) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 78.00 262.50 Tm (\225 Preferred Type of Assistance and Recommendations:) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 247.50 Tm (\225 Multi-factor deadline & effort prioritization \(Urgency 0-100\).) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 232.50 Tm (\225 48-hour workload overload warnings suggesting which lower-priority task to defer-with full) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 217.50 Tm (  control to Accept, Modify, or Reject.) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 202.50 Tm (\225 Scheduled check-in reminders at configured times and an on-demand weekly summary emphasizing) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 187.50 Tm (  deadline adherence \(On-Time Rate and Backlog Left\).) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 1 0 0 1 64.00 153.50 Tm (2. User Type B: The Flexible Adapter \(flexible_adapter\)) Tj ET
+BT /F3 11 Tf 0 0 0 rg 1 0 0 1 64.00 138.00 Tm (Example persona: A freelancer or working student with an irregular, shifting schedule.) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 78.00 118.00 Tm (\225 Goals and Motivations:) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 103.00 Tm (\225 Make steady, low-pressure progress during unpredictable pockets of free time without feeling) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 88.00 Tm (  boxed in by rigid schedules.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 5434 >>
+stream
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 776.00 Tm (\225 Build daily momentum and celebrate completed wins without notification fatigue or guilt.) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 78.00 761.00 Tm (\225 Task Management Habits:) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 746.00 Tm (\225 Captures tasks quickly on the fly, often without firm due dates at creation time.) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 731.00 Tm (\225 Works based on available time windows \(e.g., 15-30 minutes\) and current energy/time of day) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 716.00 Tm (  \(Morning, Afternoon, Evening\).) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 701.00 Tm (\225 Sometimes postpones or leaves larger, ambiguous tasks unfinished across several days.) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 78.00 686.00 Tm (\225 Preference and Interaction Patterns:) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 671.00 Tm (\225 Prefers low-friction quick capture \(only task title is required; optional time-of-day and notes) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 656.00 Tm (  stay collapsed by default\).) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 641.00 Tm (\225 Prefers context-aware suggestions \(What Fits Now?\) tailored to current free minutes and time of) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 626.00 Tm (  day.) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 611.00 Tm (\225 Prefers low-frequency, gentle nudges \(at most 1 per day\) that can be paused or dismissed) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 596.00 Tm (  guilt-free.) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 78.00 581.00 Tm (\225 Needs and Potential Difficulties:) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 566.00 Tm (\225 Procrastination & task friction: Large or vague tasks get postponed repeatedly or sit pending) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 551.00 Tm (  for 3+ days.) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 536.00 Tm (\225 Forgotten unscheduled tasks: Tasks without deadlines can be overlooked without gentle,) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 521.00 Tm (  non-intrusive surfacing.) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 506.00 Tm (\225 Notification fatigue: Strict, frequent reminders cause stress and disengagement.) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 78.00 491.00 Tm (\225 Preferred Type of Assistance and Recommendations:) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 476.00 Tm (\225 Context-matched "What Fits Now?" task suggestions \(% fit based on available minutes and time of) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 461.00 Tm (  day\).) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 446.00 Tm (\225 "Momentum Rescue" alerts for tasks pending 3+ days or postponed 2+ times, offering a smaller) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 431.00 Tm (  starter sprint \(e.g., 15-20 minutes\).) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 416.00 Tm (\225 Gentle daily nudges \(max 1/day, picking the easiest win\) and summaries focused on momentum \(Wins) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 86.00 401.00 Tm (  Today, Minutes Logged, Best Day\).) Tj ET
+BT /F2 13 Tf 0 0 0 rg 1 0 0 1 64.00 364.00 Tm (III. Side-by-Side Comparison) Tj ET
+BT /F2 10 Tf 0 0 0 rg 1 0 0 1 68.00 340.00 Tm (Dimension | Structured Planner \(structured_planner\) | Flexible Adapter \(flexible_adapter\)) Tj ET
+BT /F1 10 Tf 0 0 0 rg 1 0 0 1 68.00 326.50 Tm (Core Goal | Finish on time with zero surprises | Make steady progress in free pockets of time) Tj ET
+BT /F1 10 Tf 0 0 0 rg 1 0 0 1 68.00 313.00 Tm (Task Form Behavior | Title, Due Date, and Est. Minutes required; extra details expanded by default | Only) Tj ET
+BT /F1 10 Tf 0 0 0 rg 1 0 0 1 68.00 299.50 Tm (Title required \(quick capture\); extra details collapsed by default) Tj ET
+BT /F1 10 Tf 0 0 0 rg 1 0 0 1 68.00 286.00 Tm (Recommendation Engines | prioritization, overload_warning, scheduled_reminder | what_fits_now,) Tj ET
+BT /F1 10 Tf 0 0 0 rg 1 0 0 1 68.00 272.50 Tm (recurring_unfinished, gentle_reminder) Tj ET
+BT /F1 10 Tf 0 0 0 rg 1 0 0 1 68.00 259.00 Tm (Reminder Policy | Scheduled check-ins at user-configured times \(e.g., 09:00, 18:00\) | Low-frequency gentle) Tj ET
+BT /F1 10 Tf 0 0 0 rg 1 0 0 1 68.00 245.50 Tm (nudges \(max 1/day; pauseable in Settings\)) Tj ET
+BT /F1 10 Tf 0 0 0 rg 1 0 0 1 68.00 232.00 Tm (Summary Emphasis | Deadline adherence \(Due Today, Overdue, On-Time Rate, Backlog Left\) | Momentum & wins) Tj ET
+BT /F1 10 Tf 0 0 0 rg 1 0 0 1 68.00 218.50 Tm (\(Wins Today, Minutes Logged, Choices Made, Best Day\)) Tj ET
+BT /F1 10 Tf 0 0 0 rg 1 0 0 1 68.00 205.00 Tm (Profile Settings | Overload threshold \(hours / 48h\) & scheduled reminder times | Default available) Tj ET
+BT /F1 10 Tf 0 0 0 rg 1 0 0 1 68.00 191.50 Tm (minutes, time-of-day mode, & gentle nudge pause toggle) Tj ET
+BT /F2 13 Tf 0 0 0 rg 1 0 0 1 64.00 156.00 Tm (IV. How the User Models Influence System Behavior \(Preserving Autonomy\)) Tj ET
+BT /F2 11 Tf 0 0 0 rg 1 0 0 1 70.00 132.00 Tm (1. Adaptive Input & Validation \(js/userModels.js, js/tasks.js\):) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 117.00 Tm (\225 Switching profiles immediately changes required fields \(["title", "dueDate", "estimatedMinutes"]) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 102.00 Tm (  vs. ["title"]\) and whether optional details \(Best Time of Day, Notes\) are expanded or collapsed.) Tj ET
+BT /F2 11 Tf 0 0 0 rg 1 0 0 1 70.00 87.00 Tm (2. Distinct Rules-Based & Personalized Suggestion Models \(js/recommendations.js\):) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 5149 >>
+stream
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 776.00 Tm (\225 Each profile activates a different set of rule engines and scoring weights.) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 761.00 Tm (\225 learnUserPatterns\(tasks, decisionLog\) learns from actual user behavior: peak completion) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 746.00 Tm (  time-of-day \(morning / afternoon / evening\), priority completion habits, category attention) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 731.00 Tm (  scores, typical completed duration, and completion attitude \(Early, On time, Late tagged with) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 716.00 Tm (  priority and category\).) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 701.00 Tm (\225 Structured Planners receive urgency boosts for categories they historically finish late;) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 686.00 Tm (  Flexible Adapters receive context-fit boosts for their peak window and categories they finish) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 671.00 Tm (  early.) Tj ET
+BT /F2 11 Tf 0 0 0 rg 1 0 0 1 70.00 656.00 Tm (3. Strict User Autonomy \(Accept / Modify / Reject + decisionLog\):) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 641.00 Tm (\225 No recommendation is ever applied automatically. Every suggestion card provides Accept, Modify) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 626.00 Tm (  \(opens a modal to customize due date, minutes, priority, time of day, or notes before applying\),) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 611.00 Tm (  and Reject \(dismisses the suggestion\).) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 596.00 Tm (\225 Every decision is recorded in decisionLog and viewable in the Testing & Log modal, and repeated) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 581.00 Tm (  rejections adapt future engine thresholds \(e.g., raising the overload warning threshold if the) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 566.00 Tm (  user prefers their denser schedule\).) Tj ET
+BT /F2 13 Tf 0 0 0 rg 1 0 0 1 64.00 529.00 Tm (V. Justification of Selected Optional Features) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 64.00 505.00 Tm (From the six optional features listed in the project brief, only the features directly aligned) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 64.00 490.00 Tm (with the two user types were implemented:) Tj ET
+BT /F2 11 Tf 0 0 0 rg 1 0 0 1 70.00 470.00 Tm (1. *Weekly Summary \(Optional Feature #1 - Structured Planner\):*) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 455.00 Tm (\225 Justification: An on-demand 7-day weekly summary with completion counts, bar chart, on-time) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 440.00 Tm (  rate, and remaining backlog lets Structured Planners inspect completion trends and rebalance) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 425.00 Tm (  upcoming deadlines proactively without the system altering their schedule automatically.) Tj ET
+BT /F2 11 Tf 0 0 0 rg 1 0 0 1 70.00 410.00 Tm (2. *Prioritization by Deadline & Workload \(Optional Feature #2 - Structured Planner\):*) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 395.00 Tm (\225 Justification: Ranking pending tasks by deadline proximity, priority, effort, and 48-hour) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 380.00 Tm (  workload helps Structured Planners prevent last-minute deadline clustering while preserving) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 365.00 Tm (  their right to accept, modify, or reject the suggested order.) Tj ET
+BT /F2 11 Tf 0 0 0 rg 1 0 0 1 70.00 350.00 Tm (3. *Activity by Available Time & Time of Day \(Optional Feature #3 - Flexible Adapter\):*) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 335.00 Tm (\225 Justification: Matching tasks to available minutes and current time of day \(What Fits Now?\)) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 320.00 Tm (  helps Flexible Adapters make meaningful progress during unpredictable schedule gaps without) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 305.00 Tm (  forcing rigid due dates.) Tj ET
+BT /F2 11 Tf 0 0 0 rg 1 0 0 1 70.00 290.00 Tm (4. *Personalized Reminders by Schedule & Frequency \(Optional Feature #4 - Both Profiles,) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 82.00 275.00 Tm (Distinct Policies\):*) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 260.00 Tm (\225 Justification: User-configured scheduled reminder times match a Structured Planner's daily) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 245.00 Tm (  check-in routine, whereas capping nudges to at most 1 gentle prompt per day \(with a pause) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 230.00 Tm (  toggle\) prevents notification fatigue for Flexible Adapters.) Tj ET
+BT /F2 11 Tf 0 0 0 rg 1 0 0 1 70.00 215.00 Tm (5. *Recurring Unfinished Tasks Detection \(Optional Feature #6 - Flexible Adapter\):*) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 200.00 Tm (\225 Justification: Flagging tasks left pending for 3+ days or postponed 2+ times \(Momentum Rescue\)) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 185.00 Tm (  counters procrastination and forgetfulness by inviting Flexible Adapters to shrink the first) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 90.00 170.00 Tm (  step into a manageable 15-20 minute sprint on their own terms.) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Type /Catalog /Pages 4 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000108 00000 n 
+0000000206 00000 n 
+0000000306 00000 n 
+0000000376 00000 n 
+0000005024 00000 n 
+0000005176 00000 n 
+0000010662 00000 n 
+0000010814 00000 n 
+0000016015 00000 n 
+0000016168 00000 n 
+trailer
+<< /Size 12 /Root 11 0 R >>
+startxref
+16218
+%%EOF

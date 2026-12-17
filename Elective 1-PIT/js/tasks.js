@@ -294,6 +294,26 @@ export function isTaskOverdue(task, now = new Date()) {
 }
 
 /**
+ * Determines whether a completed task with a due date was finished early, on time, or late.
+ * @param {object} task
+ * @returns {"early" | "on_time" | "late" | null}
+ */
+export function getCompletionAttitude(task) {
+  if (!task || task.status !== "completed" || !task.dueDate || !task.completedAt) {
+    return null;
+  }
+  const doneDate = new Date(task.completedAt);
+  if (Number.isNaN(doneDate.getTime())) {
+    return null;
+  }
+  const doneKey = toLocalDateKey(doneDate);
+  const dueKey = task.dueDate.slice(0, 10);
+  if (doneKey < dueKey) return "early";
+  if (doneKey === dueKey) return "on_time";
+  return "late";
+}
+
+/**
  * Splits tasks into separate Pending and Completed arrays.
  * @param {Array<object>} tasks
  * @returns {{ pending: Array<object>, completed: Array<object> }}
@@ -316,6 +336,50 @@ export function splitTasksByStatus(tasks) {
   );
 
   return { pending, completed };
+}
+
+const PRIORITY_RANK = { high: 3, medium: 2, low: 1 };
+
+/**
+ * Sorts a task list by the selected filter mode without mutating the input array.
+ * @param {Array<object>} tasks
+ * @param {"default" | "deadline" | "priority" | "category"} sortBy
+ * @returns {Array<object>}
+ */
+export function sortTasks(tasks, sortBy = "default") {
+  if (!Array.isArray(tasks) || sortBy === "default") {
+    return Array.isArray(tasks) ? tasks.slice() : [];
+  }
+
+  return tasks.slice().sort((a, b) => {
+    if (sortBy === "deadline") {
+      const aDue = a.dueDate ? a.dueDate.slice(0, 10) : "9999-12-31";
+      const bDue = b.dueDate ? b.dueDate.slice(0, 10) : "9999-12-31";
+      if (aDue !== bDue) return aDue.localeCompare(bDue);
+      const pDiff = (PRIORITY_RANK[b.priority] || 2) - (PRIORITY_RANK[a.priority] || 2);
+      if (pDiff !== 0) return pDiff;
+      return (b.createdAt || "").localeCompare(a.createdAt || "");
+    }
+
+    if (sortBy === "priority") {
+      const pDiff = (PRIORITY_RANK[b.priority] || 2) - (PRIORITY_RANK[a.priority] || 2);
+      if (pDiff !== 0) return pDiff;
+      const aDue = a.dueDate ? a.dueDate.slice(0, 10) : "9999-12-31";
+      const bDue = b.dueDate ? b.dueDate.slice(0, 10) : "9999-12-31";
+      if (aDue !== bDue) return aDue.localeCompare(bDue);
+      return (b.createdAt || "").localeCompare(a.createdAt || "");
+    }
+
+    if (sortBy === "category") {
+      const aCat = (a.category || "General").trim();
+      const bCat = (b.category || "General").trim();
+      const catDiff = aCat.localeCompare(bCat, undefined, { sensitivity: "base" });
+      if (catDiff !== 0) return catDiff;
+      return (a.title || "").localeCompare(b.title || "", undefined, { sensitivity: "base" });
+    }
+
+    return 0;
+  });
 }
 
 /**
