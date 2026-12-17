@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart To-Do List — Adaptive User Autonomy Prototype</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Onboarding View (shown until a user type is selected) -->
+    <section id="onboarding-screen" class="onboarding-screen" aria-labelledby="onboarding-title" hidden>
+      <div class="onboarding-hero">
+        <p class="eyebrow">User Modeling &amp; Autonomy</p>
+        <h1 id="onboarding-title">Choose how you like to work</h1>
+        <p class="onboarding-subtitle">
+          Pick a profile below to adapt task forms, layout, reminders, and suggestions to your habits.
+          Your data stays identical underneath, and you can switch profiles anytime in Settings.
+        </p>
+      </div>
+
+      <div id="onboarding-cards" class="onboarding-grid"></div>
+    </section>
+
+    <!-- Main Workspace (shown once a profile is active) -->
+    <div id="workspace-container" hidden>
+      <header class="app-header">
+        <div class="header-top">
+          <div>
+            <p class="eyebrow">User Autonomy Prototype</p>
+            <h1>Smart To-Do List</h1>
+          </div>
+          <div class="header-actions">
+            <button
+              id="profile-badge-btn"
+              type="button"
+              class="profile-pill"
+              title="Open Settings to switch profile"
+            >
+              <span class="profile-dot" aria-hidden="true"></span>
+              <span id="active-profile-label">Structured Planner</span>
+            </button>
+            <button id="open-testing-btn" type="button" class="btn btn-ghost btn-sm">
+              Testing &amp; Log
+            </button>
+            <button id="open-settings-btn" type="button" class="btn btn-ghost btn-sm">
+              Settings
+            </button>
+          </div>
+        </div>
+
+        <section id="profile-behavior-bar" class="behavior-bar" aria-label="Active profile behavior configuration">
+          <div class="behavior-bar-main">
+            <strong id="behavior-mode-title">Planner Mode Active</strong>
+            <span id="behavior-mode-summary" class="behavior-mode-summary"></span>
+          </div>
+          <div id="behavior-widget-chips" class="behavior-chips"></div>
+        </section>
+
+        <section class="progress-card" aria-label="Overall task completion">
+          <div class="progress-header">
+            <span id="progress-summary-text" class="progress-summary-text">0 of 0 tasks completed</span>
+            <span id="progress-percent" class="progress-percent">0%</span>
+          </div>
+          <div
+            id="progress-track"
+            class="progress-track"
+            role="progressbar"
+            aria-label="Task completion percentage"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="progress-counts">
+            <span>Pending: <strong id="header-pending-count">0</strong></span>
+            <span>Completed: <strong id="header-completed-count">0</strong></span>
+          </div>
+        </section>
+      </header>
+
+      <main class="app-main">
+        <section class="card add-task-card" aria-labelledby="add-task-heading">
+          <div class="section-header">
+            <h2 id="add-task-heading">What's next on your mind?</h2>
+            <span id="add-form-hint" class="helper-hint">Only title is required</span>
+          </div>
+
+          <form id="add-task-form" class="task-form" novalidate>
+            <div class="form-field form-field-full">
+              <label for="add-title">Task <span class="required-mark" aria-hidden="true">*</span></label>
+              <div class="task-hero-bar">
+                <span class="task-hero-glyph" aria-hidden="true">&#10022;</span>
+                <input
+                  id="add-title"
+                  name="title"
+                  type="text"
+                  maxlength="160"
+                  placeholder="e.g., Draft HCI reflection outline"
+                  required
+                  autocomplete="off"
+                />
+                <button type="submit" class="btn btn-primary task-hero-submit">+ Add to List</button>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="add-due-date">
+                  Due Date
+                  <span id="add-due-required" class="required-mark" aria-hidden="true" hidden>*</span>
+                </label>
+                <input id="add-due-date" name="dueDate" type="date" />
+                <div class="duration-presets" aria-label="Quick due date presets">
+                  <button type="button" class="preset-chip" data-date-preset="0">Today</button>
+                  <button type="button" class="preset-chip" data-date-preset="1">Tomorrow</button>
+                  <button type="button" class="preset-chip" data-date-preset="3">+3 days</button>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="add-estimated-minutes">
+                  Est. Minutes
+                  <span id="add-minutes-required" class="required-mark" aria-hidden="true" hidden>*</span>
+                </label>
+                <input
+                  id="add-estimated-minutes"
+                  name="estimatedMinutes"
+                  type="number"
+                  min="1"
+                  max="1440"
+                  step="5"
+                  placeholder="30"
+                />
+                <div class="duration-presets" aria-label="Quick duration presets">
+                  <button type="button" class="preset-chip" data-minutes-preset="15">15m</button>
+                  <button type="button" class="preset-chip" data-minutes-preset="30">30m</button>
+                  <button type="button" class="preset-chip" data-minutes-preset="45">45m</button>
+                  <button type="button" class="preset-chip" data-minutes-preset="60">60m</button>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <span class="field-label">Priority</span>
+                <div class="priority-segmented" role="radiogroup" aria-label="Task priority">
+                  <label class="priority-option priority-low">
+                    <input type="radio" name="priority" value="low" />
+                    <span>Low</span>
+                  </label>
+                  <label class="priority-option priority-medium">
+                    <input type="radio" name="priority" value="medium" checked />
+                    <span>Med</span>
+                  </label>
+                  <label class="priority-option priority-high">
+                    <input type="radio" name="priority" value="high" />
+                    <span>High</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="add-category">Category</label>
+                <select id="add-category" name="category">
+                  <option value="General" selected>General</option>
+                  <option value="School">School</option>
+                  <option value="Work">Work</option>
+                  <option value="Personal">Personal</option>
+                  <option value="Errands">Errands</option>
+                  <option value="__custom__">+ Add custom category...</option>
+                </select>
+                <input
+                  id="add-category-custom"
+                  name="customCategory"
+                  class="category-custom-input"
+                  type="text"
+                  maxlength="40"
+                  placeholder="Enter custom category..."
+                  autocomplete="off"
+                  hidden
+                />
+              </div>
+            </div>
+
+            <div id="add-details-toggle-row" class="details-toggle-row" hidden>
+              <button
+                id="toggle-add-details-btn"
+                type="button"
+                class="btn btn-ghost btn-sm"
+                aria-expanded="false"
+                aria-controls="add-optional-fields"
+              >
+                + Add time of day &amp; notes
+              </button>
+            </div>
+
+            <div id="add-optional-fields" class="optional-fields">
+              <div class="form-grid-two">
+                <div class="form-field">
+                  <label for="add-time-of-day">Best Time of Day</label>
+                  <select id="add-time-of-day" name="preferredTimeOfDay">
+                    <option value="any" selected>Anytime</option>
+                    <option value="morning">Morning</option>
+                    <option value="afternoon">Afternoon</option>
+                    <option value="evening">Evening</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="add-notes">Notes</label>
+                  <textarea
+                    id="add-notes"
+                    name="notes"
+                    rows="2"
+                    maxlength="1000"
+                    placeholder="Optional details, subtasks, or links..."
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+            <p id="add-form-error" class="form-error" role="alert" hidden></p>
+
+            <div class="form-actions">
+              <button type="reset" class="btn btn-ghost btn-sm">Clear Form</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="recommendations-section" class="card recommendations-card" aria-labelledby="recommendations-heading">
+          <div class="section-header">
+            <div class="section-title-group">
+              <h2 id="recommendations-heading">Smart Suggestions</h2>
+              <span id="recommendations-count" class="count-badge" aria-label="Active suggestions count">0</span>
+            </div>
+            <span id="recommendations-subtitle" class="helper-hint">
+              Suggestions never apply automatically — accept, modify, or reject each one.
+            </span>
+          </div>
+          <div id="recommendations-list" class="recommendations-list" aria-live="polite"></div>
+          <p id="recommendations-empty" class="empty-state">
+            No active suggestions right now. Your workload and schedule look balanced.
+          </p>
+        </section>
+
+        <div class="lists-grid">
+          <section class="card task-list-section" aria-labelledby="pending-heading">
+            <div class="section-header">
+              <div class="section-title-group">
+                <h2 id="pending-heading">Pending</h2>
+                <span id="pending-count" class="count-badge" aria-label="Pending task count">0</span>
+              </div>
+              <label class="list-sort-label">
+                <span class="sr-only">Filter Pending tasks</span>
+                <select id="pending-sort" class="list-sort-select" aria-label="Sort pending tasks">
+                  <option value="deadline" selected>Closest to Deadline</option>
+                  <option value="default">Recent</option>
+                  <option value="priority">Priority</option>
+                  <option value="category">Category (A–Z)</option>
+                </select>
+              </label>
+            </div>
+            <ul id="pending-list" class="task-list" aria-live="polite"></ul>
+            <div id="pending-limit-bar" class="list-limit-bar" hidden>
+              <span id="pending-limit-note" class="list-limit-note"></span>
+              <button id="pending-show-all-btn" type="button" class="btn btn-ghost btn-sm">
+                Show all
+              </button>
+            </div>
+            <p id="pending-empty" class="empty-state">
+              No pending tasks yet. Add your first task above to get started.
+            </p>
+          </section>
+
+          <section class="card task-list-section" aria-labelledby="completed-heading">
+            <div class="section-header">
+              <div class="section-title-group">
+                <h2 id="completed-heading">Completed</h2>
+                <span id="completed-count" class="count-badge count-badge-muted" aria-label="Completed task count">0</span>
+              </div>
+              <label class="list-sort-label">
+                <span class="sr-only">Filter Completed tasks</span>
+                <select id="completed-sort" class="list-sort-select" aria-label="Sort completed tasks">
+                  <option value="deadline" selected>Closest to Deadline</option>
+                  <option value="default">Recent</option>
+                  <option value="priority">Priority</option>
+                  <option value="category">Category (A–Z)</option>
+                </select>
+              </label>
+            </div>
+            <ul id="completed-list" class="task-list" aria-live="polite"></ul>
+            <div id="completed-limit-bar" class="list-limit-bar" hidden>
+              <span id="completed-limit-note" class="list-limit-note"></span>
+              <button id="completed-show-all-btn" type="button" class="btn btn-ghost btn-sm">
+                Show all
+              </button>
+            </div>
+            <p id="completed-empty" class="empty-state">
+              Completed tasks will appear here once checked off.
+            </p>
+          </section>
+        </div>
+
+        <section id="reports-section" class="card reports-card" aria-labelledby="reports-heading">
+          <div class="section-header">
+            <div class="section-title-group">
+              <h2 id="reports-heading">Accomplishment Summary</h2>
+              <span id="reports-date-badge" class="count-badge count-badge-muted">Today</span>
+            </div>
+            <div class="reports-toolbar">
+              <button id="copy-report-btn" type="button" class="btn btn-ghost btn-sm">
+                Copy Summary
+              </button>
+              <button id="print-report-btn" type="button" class="btn btn-ghost btn-sm">
+                Print Report
+              </button>
+            </div>
+          </div>
+
+          <div class="reports-grid">
+            <div class="report-panel">
+              <div class="report-panel-head">
+                <h3>Daily Overview</h3>
+                <span id="daily-emphasis-note" class="helper-hint"></span>
+              </div>
+              <div id="daily-stats-grid" class="stats-grid"></div>
+              <div class="daily-completed-wrap">
+                <h4 class="report-subheading">Completed Today</h4>
+                <ul id="daily-completed-list" class="daily-completed-list"></ul>
+                <p id="daily-completed-empty" class="empty-state">
+                  No tasks completed today yet. Check off a task to see it here.
+                </p>
+              </div>
+            </div>
+
+            <div id="weekly-report-panel" class="report-panel">
+              <div class="report-panel-head">
+                <h3>Weekly Summary (7 Days)</h3>
+                <span id="weekly-emphasis-note" class="helper-hint"></span>
+              </div>
+              <div id="weekly-stats-grid" class="stats-grid"></div>
+              <div id="weekly-bar-chart" class="bar-chart" role="img" aria-label="Completed tasks per day over the last 7 days"></div>
+              <div id="attitude-summary-strip" class="attitude-strip" aria-label="Completion attitude breakdown"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Edit Task Modal -->
+  <dialog id="edit-modal" class="modal" aria-labelledby="edit-modal-title">
+    <div class="modal-surface">
+      <div class="modal-header">
+        <h2 id="edit-modal-title">Edit Task</h2>
+        <button
+          id="edit-modal-close"
+          type="button"
+          class="btn-icon"
+          aria-label="Close edit dialog"
+        >
+          &times;
+        </button>
+      </div>
+
+      <form id="edit-task-form" class="task-form" novalidate>
+        <input id="edit-task-id" name="id" type="hidden" />
+
+        <div class="form-field form-field-full">
+          <label for="edit-title">Title <span class="required-mark" aria-hidden="true">*</span></label>
+          <input id="edit-title" name="title" type="text" maxlength="160" required autocomplete="off" />
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="edit-due-date">Due Date</label>
+            <input id="edit-due-date" name="dueDate" type="date" />
+          </div>
+
+          <div class="form-field">
+            <label for="edit-estimated-minutes">Est. Minutes</label>
+            <input
+              id="edit-estimated-minutes"
+              name="estimatedMinutes"
+              type="number"
+              min="1"
+              max="1440"
+              step="5"
+              placeholder="30"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="edit-priority">Priority</label>
+            <select id="edit-priority" name="priority">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="edit-category">Category</label>
+            <select id="edit-category" name="category">
+              <option value="General">General</option>
+              <option value="School">School</option>
+              <option value="Work">Work</option>
+              <option value="Personal">Personal</option>
+              <option value="Errands">Errands</option>
+              <option value="__custom__">+ Add custom category...</option>
+            </select>
+            <input
+              id="edit-category-custom"
+              name="customCategory"
+              class="category-custom-input"
+              type="text"
+              maxlength="40"
+              placeholder="Enter custom category..."
+              autocomplete="off"
+              hidden
+            />
+          </div>
+        </div>
+
+        <div class="form-grid-two">
+          <div class="form-field">
+            <label for="edit-time-of-day">Best Time of Day</label>
+            <select id="edit-time-of-day" name="preferredTimeOfDay">
+              <option value="any">Anytime</option>
+              <option value="morning">Morning</option>
+              <option value="afternoon">Afternoon</option>
+              <option value="evening">Evening</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="edit-notes">Notes</label>
+            <textarea id="edit-notes" name="notes" rows="2" maxlength="1000"></textarea>
+          </div>
+        </div>
+
+        <p id="edit-form-error" class="form-error" role="alert" hidden></p>
+
+        <div class="modal-footer">
+          <button id="edit-cancel-btn" type="button" class="btn btn-ghost">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Profile & Preferences Settings Modal -->
+  <dialog id="settings-modal" class="modal" aria-labelledby="settings-modal-title">
+    <div class="modal-surface">
+      <div class="modal-header">
+        <h2 id="settings-modal-title">Profile &amp; Settings</h2>
+        <button
+          id="settings-modal-close"
+          type="button"
+          class="btn-icon"
+          aria-label="Close settings dialog"
+        >
+          &times;
+        </button>
+      </div>
+
+      <form id="settings-form" class="task-form" novalidate>
+        <fieldset class="settings-fieldset">
+          <legend>Active User Profile</legend>
+          <p class="settings-note">
+            Switching profiles adapts form rules, layout, reminders, and recommendations immediately without altering your tasks.
+          </p>
+          <div id="settings-profile-options" class="settings-profile-options"></div>
+        </fieldset>
+
+        <fieldset id="settings-planner-prefs" class="settings-fieldset" hidden>
+          <legend>Structured Planner Preferences</legend>
+          <div class="form-grid-two">
+            <div class="form-field">
+              <label for="pref-overload-hours">Overload threshold (hrs / 48h)</label>
+              <input
+                id="pref-overload-hours"
+                name="overloadThresholdHours"
+                type="number"
+                min="1"
+                max="24"
+                step="0.5"
+              />
+            </div>
+            <div class="form-field">
+              <label for="pref-reminder-times">Scheduled reminder times (24h, comma-separated)</label>
+              <input
+                id="pref-reminder-times"
+                name="scheduledReminderTimes"
+                type="text"
+                placeholder="09:00, 18:00"
+              />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset id="settings-adapter-prefs" class="settings-fieldset" hidden>
+          <legend>Flexible Adapter Preferences</legend>
+          <div class="form-grid-two">
+            <div class="form-field">
+              <label for="pref-available-minutes">Default "I have X minutes"</label>
+              <select id="pref-available-minutes" name="availableMinutes">
+                <option value="15">15 minutes</option>
+                <option value="30">30 minutes</option>
+                <option value="45">45 minutes</option>
+                <option value="60">60 minutes</option>
+                <option value="90">90 minutes</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="pref-time-of-day">Time-of-day mode</label>
+              <select id="pref-time-of-day" name="timeOfDayOverride">
+                <option value="auto">Auto-detect from clock</option>
+                <option value="morning">Morning</option>
+                <option value="afternoon">Afternoon</option>
+                <option value="evening">Evening</option>
+              </select>
+            </div>
+          </div>
+          <label class="checkbox-inline">
+            <input id="pref-pause-gentle" name="gentleRemindersPaused" type="checkbox" />
+            <span>Pause gentle daily reminders</span>
+          </label>
+        </fieldset>
+
+        <p id="settings-form-error" class="form-error" role="alert" hidden></p>
+
+        <div class="settings-footer-row">
+          <button id="reopen-onboarding-btn" type="button" class="btn btn-ghost btn-sm">
+            Re-open Onboarding
+          </button>
+          <div class="modal-footer">
+            <button id="settings-cancel-btn" type="button" class="btn btn-ghost">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Modify Recommendation Modal -->
+  <dialog id="modify-rec-modal" class="modal" aria-labelledby="modify-rec-modal-title">
+    <div class="modal-surface">
+      <div class="modal-header">
+        <h2 id="modify-rec-modal-title">Modify Suggestion</h2>
+        <button
+          id="modify-rec-close"
+          type="button"
+          class="btn-icon"
+          aria-label="Close modify suggestion dialog"
+        >
+          &times;
+        </button>
+      </div>
+
+      <p id="modify-rec-context" class="helper-hint modify-rec-context"></p>
+
+      <form id="modify-rec-form" class="task-form" novalidate>
+        <input id="modify-rec-id" name="recId" type="hidden" />
+        <input id="modify-rec-task-id" name="taskId" type="hidden" />
+
+        <div class="form-field form-field-full">
+          <label for="modify-rec-title">Task Title <span class="required-mark" aria-hidden="true">*</span></label>
+          <input id="modify-rec-title" name="title" type="text" maxlength="160" required autocomplete="off" />
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="modify-rec-due-date">Due Date</label>
+            <input id="modify-rec-due-date" name="dueDate" type="date" />
+          </div>
+
+          <div class="form-field">
+            <label for="modify-rec-minutes">Est. Minutes</label>
+            <input
+              id="modify-rec-minutes"
+              name="estimatedMinutes"
+              type="number"
+              min="1"
+              max="1440"
+              step="5"
+              placeholder="30"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="modify-rec-priority">Priority</label>
+            <select id="modify-rec-priority" name="priority">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="modify-rec-tod">Best Time of Day</label>
+            <select id="modify-rec-tod" name="preferredTimeOfDay">
+              <option value="any">Anytime</option>
+              <option value="morning">Morning</option>
+              <option value="afternoon">Afternoon</option>
+              <option value="evening">Evening</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field form-field-full">
+          <label for="modify-rec-notes">Notes</label>
+          <textarea id="modify-rec-notes" name="notes" rows="2" maxlength="1000"></textarea>
+        </div>
+
+        <p id="modify-rec-error" class="form-error" role="alert" hidden></p>
+
+        <div class="modal-footer">
+          <button id="modify-rec-cancel" type="button" class="btn btn-ghost">Cancel</button>
+          <button type="submit" class="btn btn-primary">Apply My Changes</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- All Tasks Modal -->
+  <dialog id="all-tasks-modal" class="modal modal-wide" aria-labelledby="all-tasks-modal-title">
+    <div class="modal-surface">
+      <div class="modal-header">
+        <div class="section-title-group">
+          <h2 id="all-tasks-modal-title">All Tasks</h2>
+          <span id="all-tasks-count" class="count-badge">0</span>
+        </div>
+        <button
+          id="all-tasks-modal-close"
+          type="button"
+          class="btn-icon"
+          aria-label="Close all tasks dialog"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="all-tasks-toolbar">
+        <label class="all-tasks-control">
+          <span class="field-label">Status</span>
+          <select id="all-tasks-status-filter" class="list-sort-select" aria-label="Filter by task status">
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+            <option value="all">All Tasks</option>
+          </select>
+        </label>
+
+        <label class="all-tasks-control">
+          <span class="field-label">Sort by</span>
+          <select id="all-tasks-sort" class="list-sort-select" aria-label="Sort all tasks">
+            <option value="deadline" selected>Closest to Deadline</option>
+            <option value="default">Recent</option>
+            <option value="priority">Priority</option>
+            <option value="category">Category (A–Z)</option>
+          </select>
+        </label>
+      </div>
+
+      <ul id="all-tasks-list" class="task-list all-tasks-list" aria-live="polite"></ul>
+      <p id="all-tasks-empty" class="empty-state" hidden>
+        No tasks match this filter.
+      </p>
+    </div>
+  </dialog>
+
+  <!-- Testing & Decision Log Modal -->
+  <dialog id="testing-modal" class="modal" aria-labelledby="testing-modal-title">
+    <div class="modal-surface">
+      <div class="modal-header">
+        <h2 id="testing-modal-title">Testing &amp; Autonomy Decision Log</h2>
+        <button
+          id="testing-modal-close"
+          type="button"
+          class="btn-icon"
+          aria-label="Close testing dialog"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="testing-actions-bar">
+        <button id="seed-sample-tasks-btn" type="button" class="btn btn-primary btn-sm">
+          Populate 20 Sample Tasks
+        </button>
+        <button id="reset-all-data-btn" type="button" class="btn btn-danger-ghost btn-sm">
+          Reset All Data
+        </button>
+      </div>
+
+      <div id="decision-log-stats" class="decision-log-stats"></div>
+
+      <h3 class="report-subheading">Recent AI Suggestion Decisions</h3>
+      <ul id="decision-log-list" class="decision-log-list"></ul>
+      <p id="decision-log-empty" class="empty-state">
+        No decisions logged yet. Accept, modify, or reject a suggestion to record user autonomy choices.
+      </p>
+    </div>
+  </dialog>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
